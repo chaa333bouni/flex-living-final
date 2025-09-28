@@ -101,7 +101,7 @@ export class ReviewService {
   getGoogleReviews(listingName: string): Observable<GoogleReview[]> {
     return this.http.get<{ [key: string]: GoogleApiResponse }>('assets/mockGoogleApiResponse.json' ).pipe(
       map(mockData => {
-        const apiResponse = mockData[listingName] || mockData.default;
+        const apiResponse = mockData[listingName] || mockData['default'];
         if (apiResponse && apiResponse.status === 'OK' && apiResponse.result && apiResponse.result.reviews) {
           return apiResponse.result.reviews;
         }
